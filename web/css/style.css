@@ -1,0 +1,689 @@
+
+
+
+
+
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 16px;
+}
+
+.container {
+
+
+max-width: 450px;
+
+max-width: 450px;
+    margin: 0 auto;
+    padding: 16px;
+
+    background-color: #1a1a1a;
+    background-image: url("../img/background_menu.png");
+    background-repeat: repeat;
+    background-size: 400px auto;   /* tamaño fijo del tile */
+    background-position: top center;
+
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+
+
+
+
+}
+
+
+
+button {
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin: 5px;
+}
+
+button:hover { background: #0056b3; }
+button:disabled { background: #555; cursor: not-allowed; }
+
+/* Pestañas */
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #444;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 8px 6px;
+    background: #333;
+    color: #aaa;
+    border: 1px solid #444;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-size: 0.85em;
+    margin: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.tab-btn:hover { background: #3a3a3a; color: #ddd; }
+.tab-btn.active { background: #007bff; color: #fff; border-color: #007bff; }
+
+.tab-content {
+    display: none;
+    text-align: left;
+    min-height: 80px;
+    padding: 4px 0 8px;
+}
+.tab-content.active { display: block; }
+
+/* Barra BLE (dentro de Home) */
+.ble-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #222;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.ble-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em;
+    font-weight: bold;
+}
+
+.ble-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff4444;
+    box-shadow: 0 0 6px #ff4444;
+    flex-shrink: 0;
+}
+
+.ble-btn {
+    padding: 8px 14px;
+    font-size: 0.9em;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Parámetros */
+.param-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+}
+
+.param-box label { font-weight: bold; min-width: 100px; }
+
+.param-box input {
+    width: 100px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #666;
+    background: #222;
+    color: #fff;
+    text-align: right;
+}
+
+.param-box input[type="checkbox"] { width: auto; }
+
+.phone-volume {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #888;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    background: #222;
+}
+
+.phone-volume label {
+    font-weight: bold;
+}
+
+.phone-volume input[type="range"] {
+    width: 100%;
+}
+
+
+
+
+.a2dp-transport {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.a2dp-transport .transport-btn {
+    min-width: 48px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid #505965;
+    background: #343b44;
+    color: #e8edf2;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.a2dp-transport .transport-btn:hover {
+    background: #4a5562;
+}
+
+.a2dp-transport .transport-btn:active {
+    transform: scale(0.96);
+}
+
+.a2dp-transport .transport-play {
+    min-width: 56px;
+    height: 46px;
+    font-size: 23px;
+}
+
+/* Solo está verde cuando AVRCP confirma reproducción */
+.a2dp-transport .transport-play.is-playing {
+    background: #087f5b;
+    border-color: #10a878;
+    color: #ffffff;
+}
+
+.a2dp-transport .transport-play.is-playing:hover {
+    background: #0a9b6e;
+}
+
+
+
+
+
+
+.a2dp-transport .ble-btn {
+    flex: 1 1 auto;
+    min-width: 70px;
+}
+
+
+#phoneVolumeValue {
+    display: inline-block;
+    min-width: 35px;
+    padding: 4px 8px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #888;
+    border-radius: 4px;
+}
+
+/* Guardar restart */
+.save-bar-row {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+#msgGuardar {
+    margin-top: 8px;
+    font-size: 0.9em;
+    min-height: 1.2em;
+}
+
+
+/* ============================================================
+   Extras
+   ============================================================ */
+.section-title {
+    margin: 16px 0 6px;
+    font-size: 0.95em;
+    color: #8894a0;
+    /* border-bottom: 1px solid #3a3a3a; */
+    padding-bottom: 4px;
+}
+
+.tab-hint {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 12px;
+    text-align: center;
+    font-style: italic;
+}
+
+
+#paramsContainer-home {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+
+
+
+
+.home-levels {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+.home-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-gains {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-leds {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+}
+
+
+
+
+
+
+
+
+
+/* Panel info ESP32 (Home) */
+.esp32-panel {
+    background: #222;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+}
+.esp32-panel-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+.esp32-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+}
+.esp32-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9em;
+}
+.esp32-label {
+    color: #aaa;
+}
+
+
+
+
+/* ============================================================
+   Botones de transporte Bluetooth
+   ============================================================ */
+
+.a2dp-transport {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.a2dp-transport .transport-btn {
+    min-width: 48px;
+    height: 42px;
+    padding: 0 14px;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #343b44;
+    color: #e8edf2;
+    border: 1px solid #505965;
+    border-radius: 7px;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background 0.2s,
+                transform 0.15s,
+                border-color 0.2s;
+}
+
+.a2dp-transport .transport-btn:hover {
+    background: #4a5562;
+    border-color: #8a99a8;
+}
+
+.a2dp-transport .transport-btn:active {
+    transform: scale(0.96);
+}
+
+/* Botón Play destacado */
+.a2dp-transport .transport-play {
+    min-width: 56px;
+    height: 46px;
+
+    background: #087f5b;
+    border-color: #10a878;
+    color: #ffffff;
+
+    font-size: 23px;
+}
+
+.a2dp-transport .transport-play:hover {
+    background: #0a9b6e;
+    border-color: #35d6a0;
+}
+
+
+.ui-connected[hidden],
+.tabs[hidden],
+.save-bar[hidden] {
+    display: none !important;
+}
+
+
+
+/* ===== Crossover HMI ===== */
+
+
+.xo-left {
+    flex: 0 0 auto;
+    min-width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.xo-layout {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: flex-start;
+    overflow-x: auto;
+}
+
+
+
+.xo-general {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    padding: 6px;
+    border: 1px solid #444;
+    border-radius: 10px;
+    background: transparent;
+
+    flex: 0 0 230px;   
+    height: 180px;
+    max-height: 180px;
+    overflow: hidden;
+    width: 230px;
+    min-width: 230px;
+    max-width: 230px;
+}
+
+
+
+
+.xo-general-title {
+    margin: 0;
+    padding: 0;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #82919d;
+}
+
+.xo-general-body {
+    display: flex;
+    flex-direction: column;    
+    gap: 8px;
+    align-items: stretch;     
+}
+
+.xo-general-vu { flex: 1 1 auto; min-width: 0; }
+
+
+.xo-mode {
+    display: flex;
+    flex-direction: row;       
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    align-self: center;
+}
+
+.xo-mode .led-label {
+    font-size: 0.8em;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.xo-mode-row {
+    display: flex;
+    gap: 10px;
+}
+
+
+.xo-mode .led-btn {
+    margin: 0 !important;
+    padding: 0 4px !important;
+    min-width: 36px;
+    height: 22px;
+    font-size: 0.6em;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.xo-mode .led-dot {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+}
+
+.xo-mode .led-caption {
+    line-height: 1;
+}
+
+
+
+.xo-band,
+.xo-general,
+.xo-graph {
+     background: transparent; 
+     /*o muy suave: background: rgba(0,0,0,0.15); */
+}
+
+
+
+
+
+
+.xo-graph {
+    flex: 0 0 500px;
+    width: 500px;
+    min-width: 500px;
+    max-width: 500px;
+    min-height: 460px;
+    height: 460px;
+    box-sizing: border-box;
+    border: 2px solid #1a2e1a;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #020806;
+    position: relative;
+    align-self: center;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.75),
+        inset 0 0 2px rgba(80, 160, 100, 0.25),
+        0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.xo-graph canvas {
+    display: block;
+    width: 500px;
+    height: 460px;
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+.container:has(#tab-crossover.active) {
+    max-width: min(1100px, 100%);
+    overflow-x: auto;
+}
+
+
+
+
+
+.xo-bands {
+    display: flex;
+    flex-wrap: nowrap;   /* clave: no apilar HPF / LPF */
+    gap: 12px;
+    align-items: flex-start;
+    flex: 0 0 auto;
+}
+
+.xo-band {
+    flex: 0 0 260px;
+    width: 260px;
+    min-width: 260px;
+    max-width: 260px;
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 10px;
+    background: transparent;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.xo-band .section-title {
+    margin: 0 0 8px;
+    font-size: 0.9em;
+    /* color: #8ab4d4; */
+}
+
+/* Botones pequeños, LED proporcional */
+
+.xo-btns {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    /* space-evenly;  */
+     /* flex-start; */
+
+    /* gap: 5px; */
+    margin-bottom: 10px;
+}
+.xo-btns .param-led {
+    margin: 0;
+    min-width: 36px;       
+    width: 36px;
+    text-align: center;
+
+}
+.xo-btns .led-label {
+    font-size: 0.55em;
+    line-height: 1.1;
+    margin-bottom: 1px;
+    white-space: nowrap;
+}
+.xo-btns .led-btn {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 26px;
+    height: 22px;
+    min-width: 26px;
+    border-radius: 4px;
+}
+.xo-btns .led-btn.led-text {
+    width: 32px;           
+    min-width: 32px;
+    padding: 0 2px !important;
+    font-size: 0.6em;
+
+
+}
+.xo-btns .led-dot {
+    width: 5px;
+    height: 5px;
+}
+
+
+
+.xo-knobs {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: 
+    flex-start;
+    /* space-between;   */
+    /* align-items: flex-start; */
+    /* gap: 10px; */
+    margin-bottom: 10px;
+}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control DSP ESP32</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rotary.css">
+    <link rel="stylesheet" href="css/vumeter.css">
+    <link rel="stylesheet" href="css/led-button.css">
+
+
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Pestañas -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="home" onclick="cambiarPestana('home')">Home</button>
+            <button class="tab-btn" data-tab="mod1" onclick="cambiarPestana('mod1')">Módulo 1</button>
+            <button class="tab-btn" data-tab="mod2" onclick="cambiarPestana('mod2')">Módulo 2</button>
+            <button class="tab-btn" data-tab="mod3" onclick="cambiarPestana('mod3')">Módulo 3</button>
+            <button class="tab-btn" data-tab="crossover" onclick="cambiarPestana('crossover')">Crossover</button>
+        </div>
+
+        <!-- HOME: BLE + parámetros generales -->
+        <div id="tab-home" class="tab-content active">
+            <div class="ble-bar">
+                <div class="ble-status">
+                    <span class="ble-dot" id="bleDot"></span>
+                    <span id="estado">Desconectado</span>
+                </div>
+                <button class="ble-btn" onclick="conectarBLE()">Buscar ESP32_DSP</button>
+            </div>
+
+            <!-- </div> -->
+
+
+
+            <div id="uiConnected" class="ui-connected" hidden>
+
+
+
+                <div class="phone-volume">
+                    <label for="phoneVolumeSlider">
+                        Volumen del teléfono:
+                        <span id="phoneVolumeValue">---</span>
+                    </label>
+                    <input type="range" id="phoneVolumeSlider" min="0" max="127" value="127"
+                        oninput="cambiarVolumenTelefono(this.value)">
+
+
+
+                    <div class="a2dp-transport">
+                        <button type="button" class="transport-btn" onclick="enviarComandoA2DP('PREV')" title="Anterior"
+                            aria-label="Anterior">|◀</button>
+
+                        <button type="button" id="btnPlayPause" class="transport-btn transport-play"
+                            data-state="UNKNOWN" onclick="alternarPlayPause()" title="Reproducir"
+                            aria-label="Reproducir">▶</button>
+
+                        <button type="button" class="transport-btn" onclick="enviarComandoA2DP('NEXT')"
+                            title="Siguiente" aria-label="Siguiente">▶|</button>
+                    </div>
+
+
+                </div>
+
+
+
+
+                <!-- VU: entrada de audio bluetooth -->
+                <div class="vu-mini-wrapper">
+                    <div class="vu-mini-header">Entrada Bluetooth</div>
+
+                    <div class="vu-mini-row">
+                        <span class="vu-mini-label">L</span>
+                        <div class="vu-mini-container">
+                            <div id="vuBarBluetoothL" class="vu-mini-bar"></div>
+                            <div id="vuPeakBluetoothL" class="vu-mini-peak"></div>
+                        </div>
+                        <!-- <span id="vuTxtBluetoothL" class="vu-mini-val">-inf</span> -->
+                    </div>
+                    <div class="vu-mini-row">
+                        <span class="vu-mini-label">R</span>
+                        <div class="vu-mini-container">
+                            <div id="vuBarBluetoothR" class="vu-mini-bar"></div>
+                            <div id="vuPeakBluetoothR" class="vu-mini-peak"></div>
+                        </div>
+                        <!-- <span id="vuTxtBluetoothR" class="vu-mini-val">-inf</span> -->
+                    </div>
+                    <div class="vu-mini-scale">
+                        <span>−∞</span>
+                        <span>-48</span>
+                        <span>-36</span>
+                        <span>-24</span>
+                        <span>-12</span>
+                        <span>-6</span>
+                        <span>0</span>
+                    </div>
+                </div>
+
+
+                <!--  -->
+
+                <!-- <div id="paramsContainer-home"></div> -->
+
+                <div class="home-levels">
+                    <div id="paramsContainer-home-vol"></div>
+                    <div class="home-right">
+                        <div id="paramsContainer-home-gains" class="home-gains"></div>
+                        <div id="paramsContainer-home-leds" class="home-leds"></div>
+                    </div>
+                </div>
+
+                <!-- VU: salida I2S (después del volumen) -->
+                <div class="vu-mini-wrapper">
+                    <div class="vu-mini-header">Salida I2S0 (Agudos)</div>
+                    <div class="vu-mini-row">
+                        <span class="vu-mini-label">L</span>
+                        <div class="vu-mini-container">
+                            <div id="vuBarI2S0L" class="vu-mini-bar"></div>
+                            <div id="vuPeakI2S0L" class="vu-mini-peak"></div>
+                        </div>
+                    </div>
+                    <div class="vu-mini-row">
+                        <span class="vu-mini-label">R</span>
+                        <div class="vu-mini-container">
+                            <div id="vuBarI2S0R" class="vu-mini-bar"></div>
+                            <div id="vuPeakI2S0R" class="vu-mini-peak"></div>
+                        </div>
+                    </div>
+                    <div class="vu-mini-scale">
+                        <span>−∞</span>
+                        <span>-48</span>
+                        <span>-36</span>
+                        <span>-24</span>
+                        <span>-12</span>
+                        <span>-6</span>
+                        <span>0</span>
+                    </div>
+                </div>
+
+                <div class="vu-mini-wrapper">
+                    <div class="vu-mini-header">Salida I2S1 (Graves)</div>
+                    <div class="vu-mini-row">
+                        <span class="vu-mini-label">L</span>
+                        <div class="vu-mini-container">
+                            <div id="vuBarI2S1L" class="vu-mini-bar"></div>
+                            <div id="vuPeakI2S1L" class="vu-mini-peak"></div>
+                        </div>
+                    </div>
+                    <div class="vu-mini-row">
+                        <span class="vu-mini-label">R</span>
+                        <div class="vu-mini-container">
+                            <div id="vuBarI2S1R" class="vu-mini-bar"></div>
+                            <div id="vuPeakI2S1R" class="vu-mini-peak"></div>
+                        </div>
+                    </div>
+                    <div class="vu-mini-scale">
+                        <span>−∞</span>
+                        <span>-48</span>
+                        <span>-36</span>
+                        <span>-24</span>
+                        <span>-12</span>
+                        <span>-6</span>
+                        <span>0</span>
+                    </div>
+                </div>
+
+
+                <!-- panel esp32  -->
+
+                <div class="esp32-panel" id="esp32Panel">
+                    <div class="esp32-panel-title">ESP32</div>
+                    <div class="esp32-grid">
+                        <div class="esp32-item"><span class="esp32-label">Heap libre</span><span id="sysHeap">---</span>
+                        </div>
+                        <div class="esp32-item"><span class="esp32-label">Heap mínimo</span><span
+                                id="sysHeapMin">---</span>
+                        </div>
+                        <div class="esp32-item"><span class="esp32-label">Core 0</span><span id="sysCpu0">---</span>
+                        </div>
+                        <div class="esp32-item"><span class="esp32-label">Core 1</span><span id="sysCpu1">---</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- nombres BT, pines I2S, auto-connect -->
+                <div id="paramsContainer-esp32"></div>
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- Módulos reservados -->
+        <div id="tab-mod1" class="tab-content">
+            <div id="paramsContainer-mod1"></div>
+            <p class="tab-hint">Reservado para un futuro módulo</p>
+        </div>
+
+        <div id="tab-mod2" class="tab-content">
+            <div id="paramsContainer-mod2"></div>
+            <p class="tab-hint">Reservado para un futuro módulo</p>
+        </div>
+
+        <div id="tab-mod3" class="tab-content">
+            <div id="paramsContainer-mod3"></div>
+            <p class="tab-hint">Reservado para un futuro módulo</p>
+        </div>
+
+
+
+
+
+
+        <!-- CROSSOVER: HPF + LPF -->
+
+
+        <div id="tab-crossover" class="tab-content">
+
+            <div class="xo-layout">
+
+                <!-- COLUMNA IZQUIERDA -->
+                <div class="xo-left">
+
+
+                    <!-- Fila general -->
+                    <div class="xo-general">
+                        <div class="xo-general-title">XO</div>
+                        <div class="xo-general-body">
+                            <div class="vu-mini-wrapper xo-general-vu">
+
+
+                                <div class="vu-mini-header">Entrada XO</div>
+                                <div class="vu-mini-row">
+                                    <span class="vu-mini-label">L</span>
+                                    <div class="vu-mini-container">
+                                        <div id="vuBarxo_inL" class="vu-mini-bar"></div>
+                                        <div id="vuPeakxo_inL" class="vu-mini-peak"></div>
+                                    </div>
+                                </div>
+                                <div class="vu-mini-row">
+                                    <span class="vu-mini-label">R</span>
+                                    <div class="vu-mini-container">
+                                        <div id="vuBarxo_inR" class="vu-mini-bar"></div>
+                                        <div id="vuPeakxo_inR" class="vu-mini-peak"></div>
+                                    </div>
+                                </div>
+                                <div class="vu-mini-scale">
+                                    <span>−∞</span><span>-48</span><span>-36</span>
+                                    <span>-24</span><span>-12</span><span>-6</span><span>0</span>
+                                </div>
+
+
+                            </div>
+                            <div class="xo-mode" id="xoMode21_22"></div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+                    <!-- LPF | HPF -->
+                    <div class="xo-bands">
+                        <div class="xo-band">
+                            <h4 class="section-title">LPF — Graves</h4>
+                            <div id="paramsContainer-lpf-btns" class="xo-btns"></div>
+                            <div id="paramsContainer-lpf-knobs" class="xo-knobs"></div>
+                            <div class="vu-mini-wrapper">
+                                <div class="vu-mini-header">Salida LPF</div>
+                                <div class="vu-mini-row">
+                                    <span class="vu-mini-label">L</span>
+                                    <div class="vu-mini-container">
+                                        <div id="vuBarLpfL" class="vu-mini-bar"></div>
+                                        <div id="vuPeakLpfL" class="vu-mini-peak"></div>
+                                    </div>
+                                    <span id="vuTxtLpfL" class="vu-mini-val">-inf</span>
+                                </div>
+                                <div class="vu-mini-row">
+                                    <span class="vu-mini-label">R</span>
+                                    <div class="vu-mini-container">
+                                        <div id="vuBarLpfR" class="vu-mini-bar"></div>
+                                        <div id="vuPeakLpfR" class="vu-mini-peak"></div>
+                                    </div>
+                                    <span id="vuTxtLpfR" class="vu-mini-val">-inf</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="xo-band">
+                            <h4 class="section-title">HPF — Agudos</h4>
+                            <div id="paramsContainer-hpf-btns" class="xo-btns"></div>
+                            <div id="paramsContainer-hpf-knobs" class="xo-knobs"></div>
+                            <div class="vu-mini-wrapper">
+                                <div class="vu-mini-header">Salida HPF</div>
+                                <div class="vu-mini-row">
+                                    <span class="vu-mini-label">L</span>
+                                    <div class="vu-mini-container">
+                                        <div id="vuBarHpfL" class="vu-mini-bar"></div>
+                                        <div id="vuPeakHpfL" class="vu-mini-peak"></div>
+                                    </div>
+                                    <span id="vuTxtHpfL" class="vu-mini-val">-inf</span>
+                                </div>
+                                <div class="vu-mini-row">
+                                    <span class="vu-mini-label">R</span>
+                                    <div class="vu-mini-container">
+                                        <div id="vuBarHpfR" class="vu-mini-bar"></div>
+                                        <div id="vuPeakHpfR" class="vu-mini-peak"></div>
+                                    </div>
+                                    <span id="vuTxtHpfR" class="vu-mini-val">-inf</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: gráfico -->
+                <div class="xo-graph" id="xoGraph">
+                    <!-- <div class="xo-graph-placeholder">X-Over</div> -->
+                    <canvas id="xoCanvas" width="500" height="460"></canvas>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- guardar i restart  -->
+        <div class="save-bar">
+            <div class="save-bar-row">
+                <button id="btnGuardar" onclick="guardarParametros()" disabled>Guardar</button>
+                <button type="button" id="btnRestart" onclick="reiniciarESP32()" disabled>Restart</button>
+
+            </div>
+            <p id="msgGuardar"></p>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script src="js/vu.js"></script>
+        <script src="js/ble.js"></script>
+        <script src="js/rotary.js"></script>
+        <script src="js/led-button.js"></script>
+        <script src="js/params.js"></script>
+        <script src="js/xo-graph.js"></script>
+
+
+
+</body>
+
+</html>

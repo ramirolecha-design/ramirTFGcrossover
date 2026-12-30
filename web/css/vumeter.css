@@ -1,0 +1,96 @@
+
+
+/* ============================================================
+   VU mini (Crossover → HPF / I2S0)
+   ============================================================ */
+
+
+.vu-mini-wrapper {
+    background: #161a1d;
+    border: 1px solid #2a3036;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 12px 0 8px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.6);
+}
+
+.vu-mini-header {
+    font-size: 0.75em;
+    color: #8894a0;
+    margin-bottom: 6px;
+}
+
+.vu-mini-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.vu-mini-label {
+    width: 18px;
+    color: #aaa;
+}
+
+.vu-mini-container {
+    flex-grow: 1;
+    height: 16px;
+
+    background: #0c0e10;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #000;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.9);
+    background-image:
+        repeating-linear-gradient(to right, transparent 0, transparent 3px, #000 3px, #000 5px),
+        linear-gradient(to right, #0a2538 0%, #0d381e 40%, #38350d 75%, #3d120d 100%);
+    container-type: inline-size;
+}
+
+.vu-mini-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.05s linear;
+    background-image:
+        repeating-linear-gradient(to right, transparent 0, transparent 3px, #000 3px, #000 5px),
+        linear-gradient(to right,
+            #1e88e5 0%,
+            #26a69a 30%,
+            #7cb342 55%,
+            #d4e157 75%,
+            #e53935 100%
+        );
+    background-size: 100cqw 100%;
+    background-repeat: no-repeat;
+}
+
+.vu-mini-peak {
+    position: absolute;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: #ffee55;
+    box-shadow: 0 0 5px #ffee55;
+    z-index: 2;
+    transition: left 0.1s ease-out;
+}
+
+  .vu-mini-val {
+    width: 42px;
+    text-align: right;
+    font-family: monospace;
+    color: #ddd;
+    font-size: 0.85em;
+} 
+
+
+.vu-mini-scale {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 0 0 18px;   /* = ancho de .vu-mini-label */
+    padding: 0;
+    font-size: 0.65em;
+    color: #667582;
+}
